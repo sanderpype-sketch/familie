@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Family Talking</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background-color: #f0f0f0;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 50px;
+}
+
+.card {
+    position: relative;
+}
+
+/* Image */
+img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 50%;
+    transition: transform 0.2s;
+}
+
+/* Talking animation */
+.talking {
+    animation: talk 0.3s infinite alternate;
+}
+
+@keyframes talk {
+    from { transform: translateY(0px); }
+    to { transform: translateY(-8px); }
+}
+
+button {
+    margin-top: 10px;
+    padding: 8px 15px;
+    border: none;
+    background-color: #ff6b6b;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #ff4b4b;
+}
+
+/* Speech bubble */
+.bubble {
+    position: absolute;
+    top: -70px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    padding: 10px;
+    border-radius: 10px;
+    border: 2px solid black;
+    display: none;
+    width: 170px;
+}
+
+.bubble::after {
+    content: "";
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 10px;
+    border-style: solid;
+    border-color: white transparent transparent transparent;
+}
+</style>
+</head>
+
+<body>
+
+<h1>My Family 🫶</h1>
+
+<div class="container">
+
+    <!-- Person 1 -->
+    <div class="card">
+        <div class="bubble" id="bubble1"></div>
+        <img id="img1" src="papa.png">
+        <br>
+        <button onclick="talk(1)">Talk</button>
+    </div>
+
+    <!-- Person 2 -->
+    <div class="card">
+        <div class="bubble" id="bubble2"></div>
+        <img id="img2" src="mama.png">
+        <br>
+        <button onclick="talk(2)">Talk</button>
+    </div>
+
+    <!-- Person 3 -->
+    <div class="card">
+        <div class="bubble" id="bubble3"></div>
+        <img id="img3" src="Viktor.png">
+        <br>
+        <button onclick="talk(3)">Talk</button>
+    </div>
+
+</div>
+
+<script>
+// 🔥 EDIT YOUR COMMENTS HERE
+const comments = {
+    1: [
+        "Eigenlijk mag ik het niet zeggen maar mijn favoriete kind is toch wel Sander",
+        "Sander heeft nu toch wel enorm veel spieren",
+        "Wow, Sander heeft echt zo weinig vet, echt een vetpercentage van 0"
+    ],
+    2: [
+        "Mijn favoriete zoon is nu toch wel Sander",
+        "Sander is groter dan Viktor, Viktor draagt gewoon altijd verhogende schoenen",
+        "Sander is de coolste"
+    ],
+    3: [
+        "Sander is de beste grote broer ter wereld",
+        "Mijn droom is om ooit zo cool te zijn als Sander",
+        "Wat een coole man is Sander toch"
+    ]
+};
+
+function talk(num) {
+    let bubble = document.getElementById("bubble" + num);
+    let img = document.getElementById("img" + num);
+
+    // pick random comment
+    let randomText = comments[num][Math.floor(Math.random() * comments[num].length)];
+    bubble.innerText = randomText;
+
+    // show bubble
+    bubble.style.display = "block";
+
+    // add talking animation
+    img.classList.add("talking");
+
+    // stop after 2 seconds
+    setTimeout(() => {
+        bubble.style.display = "none";
+        img.classList.remove("talking");
+    }, 2000);
+}
+</script>
+
+</body>
+</html>
